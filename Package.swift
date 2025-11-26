@@ -6,17 +6,19 @@ import PackageDescription
 let package = Package(
     name: "renovate-swift",
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
             name: "renovate-swift",
             targets: ["renovate-swift"]
         ),
     ],
+    dependencies: [
+        .package(url: "https://github.com/onevcat/Kingfisher", from: "8.0.0"),
+        .package(url: "https://github.com/Alamofire/Alamofire", from: "4.0.0")
+    ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "renovate-swift"
+            name: "renovate-swift",
+            dependencies: ["Kingfisher", "Alamofire"]
         ),
         .testTarget(
             name: "renovate-swiftTests",
